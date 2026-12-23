@@ -1,0 +1,35 @@
+# -*- coding: utf-8; mode: tcl; tab-width: 4; indent-tabs-mode: nil; c-basic-offset: 4 -*- vim:fenc=utf-8:ft=tcl:et:sw=4:ts=4:sts=4
+
+PortSystem          1.0
+PortGroup           golang 1.0
+
+go.setup            github.com/internetdata/cli 2.4.1 v
+go.offline_build    no
+go.toolchain_min    1.26
+name                internetdata
+revision            0
+
+categories          net
+maintainers         {@UmanShahzad} openmaintainer
+license             MIT
+installs_libs       no
+
+description         Command-line tool for the InternetData API
+long_description    internetdata looks up IP addresses, AS numbers and \
+                    domains, one at a time or in bulk, and prints \
+                    JSON, CSV or YAML.
+
+homepage            https://internetdata.io
+
+checksums           rmd160  682dd602b98ef05b10d4727ac282d2bc09c256e2 \
+                    sha256  751e737452f61acbbdc05645fc0c3c45f3ed611cadfa7d19b462753e34b6cbf3 \
+                    size    359162
+
+build.env-append    CGO_ENABLED=0
+build.args          -ldflags \"-s -w\" -o ${name}
+
+destroot {
+    xinstall -m 0755 ${worksrcpath}/${name} ${destroot}${prefix}/bin/
+}
+
+test.run            yes
