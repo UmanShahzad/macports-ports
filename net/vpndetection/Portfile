@@ -1,0 +1,36 @@
+# -*- coding: utf-8; mode: tcl; tab-width: 4; indent-tabs-mode: nil; c-basic-offset: 4 -*- vim:fenc=utf-8:ft=tcl:et:sw=4:ts=4:sts=4
+
+PortSystem          1.0
+PortGroup           golang 1.0
+
+go.setup            github.com/vpndetection-io/cli 2.1.4 v
+go.offline_build    no
+go.toolchain_min    1.26
+name                vpndetection
+revision            0
+
+categories          net security
+maintainers         {@UmanShahzad} openmaintainer
+license             MIT
+installs_libs       no
+
+description         Command-line tool for the VPNDetection API
+long_description    vpndetection looks up whether an IP address belongs to a \
+                    VPN, a proxy, Tor, a relay, a bot or a hosting network, \
+                    one address at a time or in bulk, and prints JSON, \
+                    CSV or YAML.
+
+homepage            https://vpndetection.io
+
+checksums           rmd160  2d26d53b1c1ae1234102ce9f416fae1d6059fa28 \
+                    sha256  4adaebf93478a99f2721d7320ecc201eb0b75275dccb3be07bf12d4f1d610679 \
+                    size    287036
+
+build.env-append    CGO_ENABLED=0
+build.args          -ldflags \"-s -w\" -o ${name}
+
+destroot {
+    xinstall -m 0755 ${worksrcpath}/${name} ${destroot}${prefix}/bin/
+}
+
+test.run            yes
